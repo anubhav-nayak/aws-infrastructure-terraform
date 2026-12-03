@@ -288,3 +288,25 @@ resource "aws_lb_listener" "my_alb_listener" {
     target_group_arn = aws_lb_target_group.my_target_group.arn
   }
 }
+
+resource "aws_launch_template" "app_launch_template" {
+  name_prefix   = "app-launch-template-"
+  image_id      = var.ami_id
+  instance_type = var.instance_type
+
+  vpc_security_group_ids = [
+    aws_security_group.app_sg.id
+  ]
+
+  metadata_options {
+    http_tokens = "required"
+  }
+
+  tag_specifications {
+    resource_type = "instance"
+
+    tags = {
+      Name = "nginx-app-instance"
+    }
+  }
+}
