@@ -61,3 +61,8 @@ variable "admin_cidr" {
   description = "Public IP address allowed to access the jump server through SSH"
   type        = string
 }
+
+variable "ami_id" {
+  description = "Custom Amazon Linux 2023 AMI with Docker and Nginx"
+  type        = string
+}
