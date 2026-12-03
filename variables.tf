@@ -66,3 +66,9 @@ variable "ami_id" {
   description = "Custom Amazon Linux 2023 AMI with Docker and Nginx"
   type        = string
 }
+
+variable "instance_type" {
+  description = "EC2 instance type for application servers"
+  type        = string
+  default     = "t3.micro"
+}
