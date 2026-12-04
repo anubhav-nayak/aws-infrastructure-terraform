@@ -312,10 +312,10 @@ resource "aws_launch_template" "app_launch_template" {
 }
 
 resource "aws_autoscaling_group" "app_asg" {
-  name_prefix         = "app-asg-"
-  min_size            = var.min_size
-  desired_capacity    = var.desired_capacity
-  max_size            = var.max_size
+  name_prefix      = "app-asg-"
+  min_size         = var.min_size
+  desired_capacity = var.desired_capacity
+  max_size         = var.max_size
   vpc_zone_identifier = [
     for subnet in aws_subnet.private_app_subnets : subnet.id
   ]
